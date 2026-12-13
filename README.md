@@ -8,7 +8,7 @@ Backend for the shop's B2B catalogue/order application.
 - Spring Boot
 - Spring Web
 - Spring Data JPA / Hibernate
-- PostgreSQL
+- Neon PostgreSQL
 - Spring Security + JWT
 
 ## Current features
@@ -28,7 +28,7 @@ Backend for the shop's B2B catalogue/order application.
 
 ## Setup
 
-### 1. Create PostgreSQL database
+### 1. Create Neon PostgreSQL database
 
 ```sql
 CREATE DATABASE shop_catalogue;  (then run schema.sql, or let Hibernate create tables)

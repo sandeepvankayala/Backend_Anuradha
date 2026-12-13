@@ -1,9 +1,9 @@
 -- =====================================================================
--- Shop Catalogue (Anuradha Agencies) - PostgreSQL schema
--- Converted from the MySQL/JPA entities. Run once on an empty database:
---   psql "$DATABASE_URL" -f schema.sql
--- Table/column names match Spring's default snake_case naming, so the
--- app works with spring.jpa.hibernate.ddl-auto=update or validate.
+-- Shop Catalogue (Anuradha Agencies) - Neon PostgreSQL schema
+-- Run in Neon Console -> SQL Editor (paste and Run), or:
+--   psql "postgresql://USER:PASSWORD@HOST/neondb?sslmode=require" -f schema.sql
+-- Optional: with DDL_AUTO=update the app creates these tables itself.
+-- =====================================================================
 -- =====================================================================
 
 CREATE TABLE IF NOT EXISTS agencies (
