@@ -1,5 +1,6 @@
 package shop_catalogue.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
@@ -17,6 +18,10 @@ import java.util.List;
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    // Comma-separated frontend URLs, e.g. https://my-shop.vercel.app,https://www.mydomain.com
+    @Value("${shop.cors.allowed-origins:}")
+    private String extraAllowedOrigins;
 
     public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
@@ -77,7 +82,16 @@ public class SecurityConfig {
         // Pattern (not exact match) so ANY Netlify subdomain works - you don't need to
         // come back and update this once you know your site's actual *.netlify.app name,
         // and it still covers a custom domain added later if it ends the same way.
-        config.setAllowedOriginPatterns(List.of("https://*.netlify.app"));
+        java.util.List<String> patterns = new java.util.ArrayList<>(List.of(
+                "https://*.netlify.app",
+                "https://*.vercel.app"));
+        for (String origin : extraAllowedOrigins.split(",")) {
+            String trimmed = origin.trim();
+            if (!trimmed.isEmpty()) {
+                patterns.add(trimmed);
+            }
+        }
+        config.setAllowedOriginPatterns(patterns);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(false);
